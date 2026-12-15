@@ -1,0 +1,73 @@
+import { useEffect, useState } from "react";
+import { ControlBar } from "./components/ControlBar";
+import { MetricsStrip } from "./components/MetricsStrip";
+import { StatusFooter } from "./components/StatusFooter";
+import { TelemetryPlots } from "./components/TelemetryPlots";
+import { useSpeedtest } from "./hooks/useSpeedtest";
+import { ThemeMode } from "./types/telemetry";
+
+export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    const saved = localStorage.getItem("howfast-theme");
+    return saved === "beige" ? "beige" : "oled";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("howfast-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "oled" ? "beige" : "oled"));
+  };
+
+  const st = useSpeedtest();
+
+  return (
+    <div className="app-shell">
+      <ControlBar
+        engine={st.engine}
+        onEngineChange={st.setEngine}
+        servers={st.servers}
+        selectedServerId={st.selectedServerId}
+        onServerChange={st.setSelectedServerId}
+        loadingServers={st.loadingServers}
+        onRefreshServers={() => st.refreshServers(st.engine)}
+        durationSecs={st.durationSecs}
+        onDurationChange={st.setDurationSecs}
+        streams={st.streams}
+        onStreamsChange={st.setStreams}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        isRunning={st.isRunning}
+        onStart={st.startTest}
+        onAbort={st.abortTest}
+      />
+
+      <MetricsStrip
+        engine={st.engine}
+        phase={st.phase}
+        isRunning={st.isRunning}
+        summary={st.summary}
+        telemetryRef={st.telemetryRef}
+        resetToken={st.resetToken}
+      />
+
+      <TelemetryPlots
+        telemetryRef={st.telemetryRef}
+        isRunning={st.isRunning}
+        theme={theme}
+        resetToken={st.resetToken}
+        expectedDurationMs={st.expectedDurationMs}
+      />
+
+      <StatusFooter
+        phase={st.phase}
+        isRunning={st.isRunning}
+        statusMessage={st.statusMessage}
+        activeServer={st.activeServer}
+        summary={st.summary}
+      />
+    </div>
+  );
+}
