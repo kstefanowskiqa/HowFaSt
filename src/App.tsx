@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { ControlBar } from "./components/ControlBar";
 import { HistoryView } from "./components/HistoryView";
 import { MetricsStrip } from "./components/MetricsStrip";
@@ -21,7 +21,7 @@ export default function App() {
   const [loadingNetInfo, setLoadingNetInfo] = useState<boolean>(false);
   const [showIp, setShowIp] = useState<boolean>(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("howfast-theme", theme);
   }, [theme]);
@@ -43,7 +43,10 @@ export default function App() {
   }, [refreshNetworkInfo]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "oled" ? "beige" : "oled"));
+    const next: ThemeMode = theme === "oled" ? "beige" : "oled";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("howfast-theme", next);
+    setTheme(next);
   };
 
   const st = useSpeedtest();
