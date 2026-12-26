@@ -145,3 +145,31 @@ export interface NetworkInfo {
   location: string | null;
   dnsLookupMs: number | null;
 }
+
+export type ViewMode = "live" | "history";
+
+export type HistoryFilter = "all" | EngineKind;
+
+export interface HistoryEntry {
+  id: number;
+  timestamp: string;
+  engine: EngineKind;
+  serverName: string;
+  serverLocation: string;
+  downloadMbps: number;
+  uploadMbps: number;
+  idlePingMs: number;
+  idleJitterMs: number;
+  dlLoadedPingMs: number | null;
+  ulLoadedPingMs: number | null;
+  dlBloatMs: number;
+  ulBloatMs: number;
+  probeLossPct: number;
+  tcpRetransPct: number | null;
+  grade: SteadinessGrade;
+  interfaceType: string | null;
+  linkSpeed: string | null;
+  isp: string | null;
+  asn: string | null;
+  dnsLookupMs: number | null;
+}

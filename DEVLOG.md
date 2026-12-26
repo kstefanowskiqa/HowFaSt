@@ -1,7 +1,7 @@
 # DEVLOG — HowFaSt (How Fast and Steady)
 
 * **Licencja:** MIT
-* **Aktualna faza:** Faza 5 (Etap 5.2) — Diagnostyka połączenia i Privacy Mode
+* **Aktualna faza:** Faza 5 (Etap 5.3) — Historia SQLite, widok HISTORY i eksport CSV
 * **Wersja:** `v0.2.0-dev`
 
 | Data | Wpis | Faza | Status / Decyzja |
@@ -21,3 +21,4 @@
 | 2026-12-15 | **#013** | Faza 5: Roadmapa v0.2.0 | Zatwierdzono kolejność prac `v0.2.0`: Porządki + Custom URL + CI -> Diagnostyka sieci -> SQLite + Historia + trend Canvas -> Ikona, screeny i Release. |
 | 2026-12-26 | **#014** | Faza 5 (Etap 5.1) | Wznowienie prac. Zmiana `identifier` na `dev.howfast.client`, dodanie Custom LibreSpeed URL w UI oraz konfiguracja GitHub Actions CI. |
 | 2026-12-26 | **#015** | Faza 5 (Etap 5.2) | Moduł netinfo.rs (aktywny interfejs Windows, prędkość linku, DNS lookup, ISP/ASN), pasek NetworkStrip z domyślnym maskowaniem IP (Privacy Mode) oraz kontekst sieci w raportach Tekst/JSON. |
+| 2026-12-26 | **#016** | Faza 5 (Etap 5.3) | Wdrożenie SQLite (`rusqlite` bundled), automatycznego zapisu wyników, widoku `LIVE | HISTORY`, dwuosiowego wykresu trendu Canvas oraz eksportu i kopiowania CSV. |

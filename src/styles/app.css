@@ -608,3 +608,224 @@ body,
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* history-view-patch */
+.app-shell.history-mode {
+  grid-template-rows: 48px 30px 1fr 34px;
+}
+
+.control-select.server-select {
+  min-width: 140px;
+  max-width: 205px;
+}
+
+.action-btn {
+  min-width: 78px;
+  padding: 0 14px;
+}
+
+.tool-btn.ok {
+  color: var(--accent-ok);
+  border-color: var(--accent-ok);
+}
+
+.tool-btn.danger {
+  color: var(--accent-warn);
+  border-color: var(--accent-warn);
+}
+
+.history-shell {
+  display: grid;
+  grid-template-rows: 42px 190px 1fr;
+  min-height: 0;
+  background: var(--bg-root);
+}
+
+.history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.history-toolbar-left,
+.history-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.history-summary-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.trend-pane {
+  display: grid;
+  grid-template-rows: 26px 1fr;
+  min-height: 0;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.trend-hover-readout {
+  color: var(--text-primary);
+  min-width: 240px;
+  text-align: right;
+}
+
+.history-table-wrap {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg-root);
+}
+
+.history-empty {
+  padding: 36px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.history-empty.warn {
+  color: var(--accent-warn);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+.history-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-grid);
+  white-space: nowrap;
+}
+
+.history-table tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-grid);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.history-table tbody tr:hover {
+  background: var(--bg-surface);
+}
+
+.history-table .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-table .num {
+  text-align: right;
+}
+
+.history-table .center {
+  text-align: center;
+}
+
+.history-table .muted {
+  color: var(--text-secondary);
+}
+
+.history-table .dl {
+  color: var(--accent-dl);
+  font-weight: 600;
+}
+
+.history-table .ul {
+  color: var(--accent-ul);
+  font-weight: 600;
+}
+
+.history-table .warn {
+  color: var(--accent-warn);
+}
+
+.history-table .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-table th:nth-child(1) { width: 124px; }
+.history-table th:nth-child(2) { width: 82px; }
+.history-table th:nth-child(3) { width: 145px; }
+.history-table th:nth-child(4) { width: auto; }
+.history-table th:nth-child(5) { width: 78px; }
+.history-table th:nth-child(6) { width: 78px; }
+.history-table th:nth-child(7) { width: 64px; }
+.history-table th:nth-child(8) { width: 104px; }
+.history-table th:nth-child(9) { width: 54px; }
+.history-table th:nth-child(10) { width: 54px; }
+.history-table th:nth-child(11) { width: 38px; }
+
+.table-grade {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 26px;
+  padding: 1px 4px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.table-grade.good {
+  color: var(--accent-ok);
+  border-color: var(--accent-ok);
+}
+
+.table-grade.mid {
+  color: var(--accent-ul);
+  border-color: var(--accent-ul);
+}
+
+.table-grade.bad {
+  color: var(--accent-warn);
+  border-color: var(--accent-warn);
+}
+
+.row-del-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  width: 22px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.row-del-btn:hover {
+  color: var(--accent-warn);
+  border-color: var(--accent-warn);
+  background: var(--bg-root);
+}
