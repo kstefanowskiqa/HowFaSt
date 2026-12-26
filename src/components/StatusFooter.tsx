@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { ServerInfo, TestPhase, TestSummary } from "../types/telemetry";
+import {
+  NetworkInfo,
+  ServerInfo,
+  TestPhase,
+  TestSummary,
+} from "../types/telemetry";
 
 interface StatusFooterProps {
   phase: TestPhase;
@@ -7,24 +12,70 @@ interface StatusFooterProps {
   statusMessage: string;
   activeServer: ServerInfo | null;
   summary: TestSummary | null;
+  networkInfo: NetworkInfo | null;
+  showIp: boolean;
 }
 
-function buildTextReport(s: TestSummary): string {
+function buildTextReport(
+  s: TestSummary,
+  net: NetworkInfo | null,
+  showIp: boolean
+): string {
   const lines = [
     `HowFaSt Telemetry Report (${s.engine.toUpperCase()})`,
     `Server: ${s.server.name} (${s.server.location})`,
+  ];
+
+  if (net) {
+    const link = [net.interfaceType, net.linkSpeed].filter(Boolean).join(" / ");
+    if (link) lines.push(`Link: ${link}`);
+    if (net.isp) {
+      lines.push(`ISP: ${net.isp}${net.asn ? ` (${net.asn})` : ""}`);
+    }
+    if (net.dnsLookupMs !== null) {
+      lines.push(`DNS Lookup: ${net.dnsLookupMs.toFixed(1)} ms`);
+    }
+    if (net.publicIp) {
+      lines.push(`Public IP: ${showIp ? net.publicIp : "[REDACTED]"}`);
+    }
+  }
+
+  lines.push(
     `Download: ${s.downloadMbps.toFixed(2)} Mbps`,
     `Upload: ${s.uploadMbps.toFixed(2)} Mbps`,
     `Idle Ping: ${s.idlePingMs.toFixed(2)} ms (Jitter: ${s.idleJitterMs.toFixed(2)} ms)`,
     `Loaded DL Ping: ${s.dlLoadedPingMs !== null ? `${s.dlLoadedPingMs.toFixed(2)} ms` : "n/a"} (+${s.dlBloatMs.toFixed(1)} ms bloat)`,
     `Loaded UL Ping: ${s.ulLoadedPingMs !== null ? `${s.ulLoadedPingMs.toFixed(2)} ms` : "n/a"} (+${s.ulBloatMs.toFixed(1)} ms bloat)`,
-    `Probe Loss: ${s.probeLossPct.toFixed(2)}%`,
-  ];
+    `Probe Loss: ${s.probeLossPct.toFixed(2)}%`
+  );
+
   if (s.tcpRetransPct !== null) {
     lines.push(`TCP Retransmissions: ${s.tcpRetransPct.toFixed(2)}%`);
   }
   lines.push(`Steadiness Grade: ${s.grade}`);
   return lines.join("\n");
+}
+
+function buildJsonReport(
+  s: TestSummary,
+  net: NetworkInfo | null,
+  showIp: boolean
+): string {
+  const sanitizedNet = net
+    ? {
+        ...net,
+        publicIp: net.publicIp ? (showIp ? net.publicIp : "[REDACTED]") : null,
+      }
+    : null;
+
+  return JSON.stringify(
+    {
+      ...s,
+      network: sanitizedNet,
+    },
+    null,
+    2
+  );
 }
 
 async function copyToClipboard(text: string): Promise<boolean> {
@@ -48,6 +99,8 @@ export function StatusFooter({
   statusMessage,
   activeServer,
   summary,
+  networkInfo,
+  showIp,
 }: StatusFooterProps) {
   const [copiedMode, setCopiedMode] = useState<"text" | "json" | null>(null);
 
@@ -55,8 +108,8 @@ export function StatusFooter({
     if (!summary) return;
     const payload =
       mode === "text"
-        ? buildTextReport(summary)
-        : JSON.stringify(summary, null, 2);
+        ? buildTextReport(summary, networkInfo, showIp)
+        : buildJsonReport(summary, networkInfo, showIp);
     const ok = await copyToClipboard(payload);
     if (ok) {
       setCopiedMode(mode);

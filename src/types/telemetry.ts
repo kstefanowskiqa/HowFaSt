@@ -132,3 +132,16 @@ export type TelemetryEvent =
       type: "completed";
       data: TestSummary;
     };
+
+export interface NetworkInfo {
+  interfaceType: string;
+  interfaceName: string | null;
+  adapterDescription: string | null;
+  linkSpeed: string | null;
+  localIp: string | null;
+  publicIp: string | null;
+  isp: string | null;
+  asn: string | null;
+  location: string | null;
+  dnsLookupMs: number | null;
+}

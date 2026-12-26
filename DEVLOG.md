@@ -1,7 +1,7 @@
 # DEVLOG — HowFaSt (How Fast and Steady)
 
 * **Licencja:** MIT
-* **Aktualna faza:** Faza 5 (Etap 5.1) — Prace nad `v0.2.0`
+* **Aktualna faza:** Faza 5 (Etap 5.2) — Diagnostyka połączenia i Privacy Mode
 * **Wersja:** `v0.2.0-dev`
 
 | Data | Wpis | Faza | Status / Decyzja |
@@ -20,3 +20,4 @@
 | 2026-12-15 | **#012** | Faza 5: Planowanie v0.2.0 | Konsultacja zakresu `v0.2.0` (SQLite, diagnostyka połączenia, Custom URL, oprawa GitHub). |
 | 2026-12-15 | **#013** | Faza 5: Roadmapa v0.2.0 | Zatwierdzono kolejność prac `v0.2.0`: Porządki + Custom URL + CI -> Diagnostyka sieci -> SQLite + Historia + trend Canvas -> Ikona, screeny i Release. |
 | 2026-12-26 | **#014** | Faza 5 (Etap 5.1) | Wznowienie prac. Zmiana `identifier` na `dev.howfast.client`, dodanie Custom LibreSpeed URL w UI oraz konfiguracja GitHub Actions CI. |
+| 2026-12-26 | **#015** | Faza 5 (Etap 5.2) | Moduł netinfo.rs (aktywny interfejs Windows, prędkość linku, DNS lookup, ISP/ASN), pasek NetworkStrip z domyślnym maskowaniem IP (Privacy Mode) oraz kontekst sieci w raportach Tekst/JSON. |

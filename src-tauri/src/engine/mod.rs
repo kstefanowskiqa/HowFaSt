@@ -2,6 +2,7 @@ pub mod bufferbloat;
 pub mod grading;
 pub mod librespeed;
 pub mod ndt7;
+pub mod netinfo;
 
 use bytes::Bytes;
 use serde::{Deserialize, Serialize};
@@ -223,3 +224,4 @@ pub fn build_http_client(timeout_secs: u64) -> Result<reqwest::Client, EngineErr
         .timeout(Duration::from_secs(timeout_secs))
         .build()?)
 }
+

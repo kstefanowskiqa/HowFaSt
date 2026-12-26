@@ -515,3 +515,96 @@ body,
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* net-strip-patch */
+.app-shell {
+  grid-template-rows: 48px 30px 108px 1fr 34px;
+}
+
+.net-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--bg-root);
+  border-bottom: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.net-strip-items {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.net-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.net-item + .net-item {
+  padding-left: 12px;
+  border-left: 1px solid var(--border-grid);
+}
+
+.net-item-isp {
+  min-width: 0;
+  max-width: 280px;
+}
+
+.net-key {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.net-val {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.net-val.masked {
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.net-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.net-btn {
+  appearance: none;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+
+.net-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.net-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

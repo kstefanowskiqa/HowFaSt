@@ -1,5 +1,6 @@
 pub mod engine;
 
+use engine::netinfo::{collect_network_info, NetworkInfo};
 use engine::{
     discover_servers, run_test, EngineError, EngineKind, ServerInfo, SpeedtestConfig,
     TelemetryEvent, TestPhase,
@@ -17,6 +18,11 @@ struct AppState {
 #[tauri::command]
 async fn list_servers(engine: EngineKind) -> Result<Vec<ServerInfo>, String> {
     discover_servers(engine).await.map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn get_network_info() -> Result<NetworkInfo, String> {
+    Ok(collect_network_info().await)
 }
 
 #[tauri::command]
@@ -97,6 +103,7 @@ pub fn run() {
         .manage(AppState::default())
         .invoke_handler(tauri::generate_handler![
             list_servers,
+            get_network_info,
             start_speedtest,
             abort_speedtest
         ])
