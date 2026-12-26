@@ -52,6 +52,9 @@ export function useSpeedtest() {
   const [streams, setStreams] = useState<number>(6);
   const [servers, setServers] = useState<ServerInfo[]>([]);
   const [selectedServerId, setSelectedServerId] = useState<string>("auto");
+  const [customServerUrl, setCustomServerUrl] = useState<string>(() => {
+    return localStorage.getItem("howfast-custom-url") ?? "";
+  });
   const [loadingServers, setLoadingServers] = useState<boolean>(false);
 
   const [phase, setPhase] = useState<TestPhase>("idle");
@@ -61,8 +64,11 @@ export function useSpeedtest() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [resetToken, setResetToken] = useState<number>(0);
 
-  // High-frequency live telemetry stored outside React state (zero re-renders per sample)
   const telemetryRef = useRef<LiveTelemetryBuffer>(createEmptyBuffer());
+
+  useEffect(() => {
+    localStorage.setItem("howfast-custom-url", customServerUrl);
+  }, [customServerUrl]);
 
   const isRunning =
     phase === "discovering" ||
@@ -70,7 +76,6 @@ export function useSpeedtest() {
     phase === "download" ||
     phase === "upload";
 
-  // Pre-calculated full timeline width (2.4s idle + DL + 0.35s settle + UL + margin)
   const expectedDurationMs = 2400 + durationSecs * 2000 + 800;
 
   const refreshServers = useCallback(async (targetEngine: EngineKind) => {
@@ -80,7 +85,9 @@ export function useSpeedtest() {
         engine: targetEngine,
       });
       setServers(list);
-      setSelectedServerId("auto");
+      setSelectedServerId((prev) =>
+        targetEngine === "librespeed" && prev === "custom" ? "custom" : "auto"
+      );
     } catch (err) {
       setServers([]);
       setStatusMessage(`Node scan failed: ${String(err)}`);
@@ -207,6 +214,17 @@ export function useSpeedtest() {
   }, []);
 
   const startTest = useCallback(async () => {
+    const isCustomLibre =
+      engine === "librespeed" && selectedServerId === "custom";
+    const trimmedCustom = customServerUrl.trim();
+
+    if (isCustomLibre && !trimmedCustom) {
+      setErrorMessage("Enter a custom LibreSpeed server URL first.");
+      setPhase("error");
+      setStatusMessage("Error: Custom LibreSpeed URL is empty.");
+      return;
+    }
+
     telemetryRef.current = createEmptyBuffer();
     setResetToken((t) => t + 1);
     setErrorMessage(null);
@@ -216,7 +234,7 @@ export function useSpeedtest() {
     setStatusMessage("Initializing test engine...");
 
     const picked =
-      selectedServerId === "auto"
+      isCustomLibre || selectedServerId === "auto"
         ? null
         : servers.find((s) => s.id === selectedServerId) ?? null;
 
@@ -225,7 +243,7 @@ export function useSpeedtest() {
       durationSecs,
       streams,
       probeIntervalMs: 100,
-      customServerUrl: null,
+      customServerUrl: isCustomLibre ? trimmedCustom : null,
       selectedServer: picked,
     };
 
@@ -236,7 +254,7 @@ export function useSpeedtest() {
       setPhase("error");
       setStatusMessage(`Failed to start: ${String(err)}`);
     }
-  }, [engine, durationSecs, streams, selectedServerId, servers]);
+  }, [engine, durationSecs, streams, selectedServerId, customServerUrl, servers]);
 
   const abortTest = useCallback(async () => {
     setStatusMessage("Aborting...");
@@ -257,6 +275,8 @@ export function useSpeedtest() {
     servers,
     selectedServerId,
     setSelectedServerId,
+    customServerUrl,
+    setCustomServerUrl,
     loadingServers,
     refreshServers,
     phase,

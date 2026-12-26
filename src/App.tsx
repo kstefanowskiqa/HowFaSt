@@ -31,6 +31,8 @@ export default function App() {
         servers={st.servers}
         selectedServerId={st.selectedServerId}
         onServerChange={st.setSelectedServerId}
+        customServerUrl={st.customServerUrl}
+        onCustomServerUrlChange={st.setCustomServerUrl}
         loadingServers={st.loadingServers}
         onRefreshServers={() => st.refreshServers(st.engine)}
         durationSecs={st.durationSecs}

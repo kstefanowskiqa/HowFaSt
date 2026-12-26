@@ -6,6 +6,8 @@ interface ControlBarProps {
   servers: ServerInfo[];
   selectedServerId: string;
   onServerChange: (id: string) => void;
+  customServerUrl: string;
+  onCustomServerUrlChange: (url: string) => void;
   loadingServers: boolean;
   onRefreshServers: () => void;
   durationSecs: number;
@@ -25,6 +27,8 @@ export function ControlBar({
   servers,
   selectedServerId,
   onServerChange,
+  customServerUrl,
+  onCustomServerUrlChange,
   loadingServers,
   onRefreshServers,
   durationSecs,
@@ -37,12 +41,15 @@ export function ControlBar({
   onStart,
   onAbort,
 }: ControlBarProps) {
+  const isCustomLibre =
+    engine === "librespeed" && selectedServerId === "custom";
+
   return (
     <header className="control-bar">
       <div className="control-group">
         <div className="brand-mark">
           <span className="brand-title">HOWFAST</span>
-          <span className="brand-version">v0.1</span>
+          <span className="brand-version">v0.2-dev</span>
         </div>
 
         <div className="segment-control" role="group" aria-label="Engine">
@@ -65,7 +72,7 @@ export function ControlBar({
         </div>
 
         <select
-          className="control-select server-select"
+          className={`control-select server-select ${isCustomLibre ? "compact" : ""}`}
           value={selectedServerId}
           disabled={isRunning || loadingServers}
           onChange={(e) => onServerChange(e.target.value)}
@@ -74,6 +81,9 @@ export function ControlBar({
           <option value="auto">
             {loadingServers ? "SCANNING NODES..." : "AUTO — NEAREST NODE"}
           </option>
+          {engine === "librespeed" && (
+            <option value="custom">CUSTOM URL...</option>
+          )}
           {servers.map((srv) => {
             const pingLabel =
               srv.pingMs !== null ? ` (${srv.pingMs.toFixed(1)} ms)` : "";
@@ -86,15 +96,31 @@ export function ControlBar({
           })}
         </select>
 
-        <button
-          type="button"
-          className="tool-btn"
-          disabled={isRunning || loadingServers}
-          onClick={onRefreshServers}
-          title="Rescan available servers"
-        >
-          SCAN
-        </button>
+        {isCustomLibre ? (
+          <input
+            type="text"
+            className="control-input"
+            value={customServerUrl}
+            disabled={isRunning}
+            onChange={(e) => onCustomServerUrlChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !isRunning) onStart();
+            }}
+            placeholder="http://192.168.1.10:8080"
+            aria-label="Custom LibreSpeed URL"
+            spellCheck={false}
+          />
+        ) : (
+          <button
+            type="button"
+            className="tool-btn"
+            disabled={isRunning || loadingServers}
+            onClick={onRefreshServers}
+            title="Rescan available servers"
+          >
+            SCAN
+          </button>
+        )}
 
         <select
           className="control-select"

@@ -480,3 +480,38 @@ body,
 .plot-canvas {
   will-change: contents;
 }
+
+/* custom-url-patch */
+.control-select.server-select.compact {
+  min-width: 118px;
+  max-width: 132px;
+}
+
+.control-input {
+  appearance: none;
+  background: var(--bg-root);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 0 8px;
+  height: 27px;
+  width: 184px;
+  min-width: 130px;
+  outline: none;
+  user-select: text;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.control-input::placeholder {
+  color: var(--text-muted);
+}
+
+.control-input:focus {
+  border-color: var(--text-secondary);
+}
+
+.control-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

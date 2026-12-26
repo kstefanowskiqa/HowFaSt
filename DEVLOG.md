@@ -1,8 +1,8 @@
 # DEVLOG — HowFaSt (How Fast and Steady)
 
 * **Licencja:** MIT
-* **Aktualna faza:** Faza 4 — Wydanie MVP `v0.1.0`
-* **Wersja:** `v0.1.0`
+* **Aktualna faza:** Faza 5 (Etap 5.1) — Prace nad `v0.2.0`
+* **Wersja:** `v0.2.0-dev`
 
 | Data | Wpis | Faza | Status / Decyzja |
 | :--- | :--- | :--- | :--- |
@@ -16,3 +16,7 @@
 | 2026-12-15 | **#008** | Faza 3: Optymalizacja płynności | Podbicie samplera throughputu w Ruście do 20 Hz (50 ms), przejście na bufor `useRef` (zero przerenderowań Reacta), pętla `requestAnimationFrame` 60-144 Hz z cache Canvas/CSS, krzywymi Bézier i płynnym skalowaniem osi Y. |
 | 2026-12-15 | **#009** | Faza 4: Release v0.1.0 | Finalizacja `README.md`, `.gitignore`, inicjalizacja historii Git (tag `v0.1.0`) oraz budowa wydania release (`npm run tauri build`). |
 | 2026-12-15 | **#010** | Faza 4: Weryfikacja Buildu | Zaliczone: cargo test (2/2), tsc i tauri build bez bledow. Wygenerowano instalatory NSIS (2.00 MB) oraz MSI (3.51 MB). Czysty git status. |
+| 2026-12-15 | **#011** | Faza 4: Publikacja GitHub | Zakończono: Wypchnięto `main` i tag `v0.1.0` do `kstefanowskiqa/HowFaSt`; opublikowano Release `v0.1.0`. |
+| 2026-12-15 | **#012** | Faza 5: Planowanie v0.2.0 | Konsultacja zakresu `v0.2.0` (SQLite, diagnostyka połączenia, Custom URL, oprawa GitHub). |
+| 2026-12-15 | **#013** | Faza 5: Roadmapa v0.2.0 | Zatwierdzono kolejność prac `v0.2.0`: Porządki + Custom URL + CI -> Diagnostyka sieci -> SQLite + Historia + trend Canvas -> Ikona, screeny i Release. |
+| 2026-12-26 | **#014** | Faza 5 (Etap 5.1) | Wznowienie prac. Zmiana `identifier` na `dev.howfast.client`, dodanie Custom LibreSpeed URL w UI oraz konfiguracja GitHub Actions CI. |
