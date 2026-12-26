@@ -155,7 +155,7 @@ pub async fn discover_ranked_servers(
     }
 
     let probe_client = reqwest::Client::builder()
-        .user_agent("HowFaSt-Select/0.1.0")
+        .user_agent("HowFaSt-Select/0.2.0")
         .timeout(Duration::from_millis(2000))
         .build()?;
 
@@ -367,7 +367,7 @@ async fn run_multi_download(
     cancel: Arc<AtomicBool>,
 ) -> Result<f64, EngineError> {
     let client = reqwest::Client::builder()
-        .user_agent("HowFaSt-DL/0.1.0")
+        .user_agent("HowFaSt-DL/0.2.0")
         .timeout(Duration::from_secs(duration.as_secs() + 5))
         .build()?;
 
@@ -472,7 +472,7 @@ async fn run_multi_upload(
     cancel: Arc<AtomicBool>,
 ) -> Result<f64, EngineError> {
     let client = reqwest::Client::builder()
-        .user_agent("HowFaSt-UL/0.1.0")
+        .user_agent("HowFaSt-UL/0.2.0")
         .timeout(Duration::from_secs(duration.as_secs() + 5))
         .build()?;
 
@@ -582,4 +582,5 @@ async fn run_multi_upload(
     let dt = end_time.duration_since(ref_t).as_secs_f64().max(0.05);
     Ok(((end_bytes.saturating_sub(ref_b)) as f64 * 8.0) / dt / 1_000_000.0)
 }
+
 

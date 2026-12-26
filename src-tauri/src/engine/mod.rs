@@ -220,8 +220,9 @@ pub fn rolling_window_mbps(
 
 pub fn build_http_client(timeout_secs: u64) -> Result<reqwest::Client, EngineError> {
     Ok(reqwest::Client::builder()
-        .user_agent("HowFaSt/0.1.0")
+        .user_agent("HowFaSt/0.2.0")
         .timeout(Duration::from_secs(timeout_secs))
         .build()?)
 }
+
 

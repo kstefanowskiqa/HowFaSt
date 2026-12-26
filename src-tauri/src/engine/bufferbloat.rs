@@ -57,7 +57,7 @@ pub fn start_prober(
 
     let join_handle = tokio::spawn(async move {
         let client = reqwest::Client::builder()
-            .user_agent("HowFaSt-Probe/0.1.0")
+            .user_agent("HowFaSt-Probe/0.2.0")
             .timeout(Duration::from_millis(1500))
             .pool_max_idle_per_host(1)
             .redirect(reqwest::redirect::Policy::none())
@@ -161,3 +161,4 @@ pub fn start_prober(
         join_handle,
     }
 }
+
