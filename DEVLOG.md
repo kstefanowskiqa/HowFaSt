@@ -25,3 +25,4 @@
 | 2026-12-26 | **#016** | Faza 5 (Etap 5.3) | Zaliczone: SQLite (`rusqlite` bundled, 7/7 testów), automatyczny zapis wyników, widok `LIVE | HISTORY`, dwuosiowy wykres trendu Canvas oraz eksport/kopiowanie CSV. |
 | 2026-12-26 | **#017** | Faza 5 (Etap 5.4) | Zaliczone: Minimalistyczna ikona *Precision Instrument*, naprawa synchronizacji motywów `OLED` / `BEIGE` z Canvasem (`useLayoutEffect`) oraz pełny przegląd QA. |
 | 2026-12-26 | **#018** | Faza 5 (Etap 5.5) | Finalizacja `README.md` (badge CI + screeny), podbicie wersji na `0.2.0`, budowa wydania release (`npm run tauri build`), sumy SHA-256 i tag `v0.2.0`. |
+| 2026-12-26 | **#021** | Faza 6 (Etap 6.0) | Przebudowa `README.md` do standardu inżynierskiego: Hero z ikoną, badge `flat-square` w palecie UI, tabela silników, metodologia pomiarów, transparentna sekcja prywatności oraz roadmapa `v0.3.0`. |
